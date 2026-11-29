@@ -19,7 +19,14 @@ Aufgenommen im JETI-Studio-Emulator im Demo-Modus, mit den Ansagen der App (je c
 - Soll-Fahrt nach MacCready aus der Polare, angepasst ans Fluggewicht
 - Phase aus der Soll-Fahrt. Beim Kreisen (GPS-Kurs) Thermik 1 oder 2 je nach Steigen
 
-Ausführlich steht das in der [Anleitung](FPhase_Anleitung.html), englisch im [Manual](FPhase_Manual_EN.html).
+Ausführlich steht das in der Anleitung (siehe unten).
+
+## Anleitungen
+
+Installieren, Einrichten, Anzeige, Ansage und ausführlich, was die App rechnet:
+
+- **Deutsch:** [Anleitung lesen](https://eichmyve.github.io/FPhase/FPhase_Anleitung.html)
+- **English:** [Read the manual](https://eichmyve.github.io/FPhase/FPhase_Manual_EN.html)
 
 ## Installieren
 
