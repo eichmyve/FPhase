@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight Modes – Manual</title>
+</head>
+<body>
+<h1>Flight Modes (FPhase) – Manual</h1>
+<p><i>Jeti Lua app for the Prestige 2PK PRO with an Eagle 2 PRO. Version 1.8, 29 Nov 2026.</i></p>
+
+<h2>1. What the app does</h2>
+<p>The app continuously recommends one of five flight modes: <b>Thermal 2, Thermal 1, Normal, Speed 1, Speed 2</b>.
+It shows the <b>target speed</b> and your <b>actual speed</b> in km/h, and announces the recommended
+mode when you flip a switch. You still select the flight mode on the transmitter yourself; the app only makes the recommendation.</p>
+
+<h2>2. What you need</h2>
+<ul>
+<li>A Jeti DC/DS-16 or DC/DS-24 transmitter with colour display and Lua (tested: emulator FW 6.00 and a DC/DS-24)</li>
+<li>An Eagle 2 PRO in the model with the <b>TEK probe on the Eagle's Pte port</b></li>
+<li>The app uses these Eagle values: Vario (TEK, m/s), Airspeed from the TEK probe (m/s),
+Groundspeed (m/s) and Track (°). The app does not use altitude.</li>
+</ul>
+
+<h2>3. Installing</h2>
+<p><b>Connecting the transmitter to the PC</b></p>
+<ul>
+<li>Switch the transmitter off, then plug in the USB cable. The transmitter shows up on the PC as a drive.</li>
+<li>If no drive appears, check the cable: some cables only charge and carry no data.
+If the transmitter is switched on and asks about the USB connection, confirm it in the <i>System</i> menu.</li>
+</ul>
+<p><b>Copying the files</b> (from the package's <i>jeti</i> folder)</p>
+<ul>
+<li><i>Apps/FPhase.lc</i> to <i>Apps/</i> on the transmitter</li>
+<li>The folder <i>Apps/FPhase/</i> with its subfolders <i>de</i> and <i>en</i> (5 announcements each) to <i>Apps/</i></li>
+<li>If an old <i>Apps/FPhase.lua</i> is still on the transmitter, delete it. Otherwise it is unclear which file the transmitter loads.</li>
+<li>Then unplug the USB cable. The transmitter restarts the apps.</li>
+</ul>
+
+<h2>4. Setting up</h2>
+<ul>
+<li>Add the app: <i>Menu › Applications › User Applications › +</i> and choose <b>FPhase</b>.</li>
+<li>Turn on the fullscreen display: in <i>Timers/Sensors › Displayed Telemetry</i>, use <i>+</i> to add the Lua screen <b>Flight Modes</b>.</li>
+<li>Open the settings: in the app menu <b>Flight Modes</b> (<i>Flugphasen</i> in German). Switch the receiver on so the sensors appear in the list.</li>
+</ul>
+<p><b>The settings</b></p>
+<ul>
+<li><b>TEK vario (required)</b> – the Eagle's vario. Without it the app does not calculate anything.</li>
+<li><b>Airspeed IAS (recommended)</b> – airspeed from the TEK probe. This is the speed through the air and does not depend on wind.</li>
+<li><b>GPS speed (if no IAS)</b> – groundspeed. The app only uses it when there is no IAS value.</li>
+<li><b>GPS course (circling)</b> – track. The app uses it to detect circling.</li>
+<li><b>Announce switch</b> – flipping it makes the app announce the recommended mode.</li>
+<li><b>Flying weight (g)</b> – the current take-off weight. The app shifts the polar accordingly (see section 7).</li>
+<li><b>MacCready (m/s)</b> – the climb rate you expect in the next thermal. 0 means: fly for best glide.</li>
+<li><b>Thermal from (m/s)</b>, default 0.5 – only matters without GPS course: from this climb rate on, the app assumes you are circling.</li>
+<li><b>Thermal 2 below m/s</b>, default 0.8 – when circling, a climb rate below this counts as a weak thermal (Thermal 2), otherwise Thermal 1.</li>
+<li><b>Announce speed</b> – after the mode, also announces the target speed in km/h (not while circling).</li>
+<li><b>Demo mode</b> – simulates a flight without sensors (see section 8). Turn it off for flying!</li>
+</ul>
+<p>On first start the app suggests the Eagle sensors itself. Check the selection once anyway.</p>
+
+<h2>5. The display</h2>
+<ul>
+<li><b>Top left:</b> the speed source, <i>IAS</i> or <i>GPS</i>. In demo mode, <i>DEMO</i> and the situation appear at the top right.</li>
+<li><b>Large number on the left:</b> target speed in km/h.</li>
+<li><b>Large number on the right:</b> actual speed in km/h (averaged over 4 s).</li>
+<li><b>Centre:</b> the recommended mode.</li>
+<li><b>Bar T2 | T1 | N | S1 | S2:</b> the filled box is the recommended mode.</li>
+<li><b>Bottom:</b> in straight flight, <i>Net</i>, i.e. how fast the air itself is rising or sinking. While circling, <i>Circling</i> and the <i>Avg</i> of your climb.</li>
+<li><i>no data</i> means the vario or speed is missing. Check the sensors in the app menu.</li>
+</ul>
+<p>The app uses your transmitter's colours, so it is readable in both light and dark colour schemes.
+If the transmitter language is German the app is in German, otherwise in English.</p>
+
+<h2>6. Announcements</h2>
+<p>When you flip the announce switch, the app plays the mode, e.g. "Speed one". It only announces when
+you flip the switch, not continuously and not at power-up. With <i>Announce speed = Yes</i>, the target speed follows, e.g. "58 km/h".</p>
+
+<h2>7. What the app calculates</h2>
+<p>The app calculates about ten times per second, in six steps.</p>
+
+<p><b>Step 1 – Reading the values</b></p>
+<ul>
+<li><b>Vario:</b> the Eagle's TEK vario. It is already compensated for speed changes and filtered over 1.5 s in the Eagle,
+so pulling up or pushing over shows hardly any false climb.</li>
+<li><b>Speed:</b> the IAS from the TEK probe first. If it is missing, the GPS speed.</li>
+<li><b>Course:</b> the GPS track in degrees.</li>
+</ul>
+
+<p><b>Step 2 – Averaging</b></p>
+<ul>
+<li>The vario is averaged over about <b>8 s</b> (a moving average on top of the Eagle's filter).</li>
+<li>The speed is averaged over about <b>4 s</b>. This is the <b>actual speed</b> on the display.</li>
+</ul>
+
+<p><b>Step 3 – Detecting circling</b></p>
+<ul>
+<li>The turn rate is calculated from the change in course per second and smoothed over about 3 s.</li>
+<li>Above <b>10 °/s</b> you count as circling. Circling only ends below <b>5 °/s</b>.
+A full circle in 20 s is 18 °/s.</li>
+<li>When you start circling, the vario average starts over, so the sink on the way in does not count against the climb in the thermal.</li>
+<li>Without a GPS course, circling means: vario average above <i>Thermal from</i>.</li>
+</ul>
+
+<p><b>Step 4 – Own sink from the polar, and net</b></p>
+<p>The app knows the polar of the Prestige 2PK PRO at 2600 g (read from the manufacturer's diagram),
+so it knows the model's own sink rate for every speed. Some points:</p>
+<ul>
+<li>23 km/h → 0.37 m/s</li>
+<li>25–29 km/h → 0.27 m/s (minimum sink)</li>
+<li>34 km/h → 0.29 m/s</li>
+<li>43 km/h → 0.41 m/s</li>
+<li>58 km/h → 0.76 m/s</li>
+<li>72 km/h → 1.45 m/s</li>
+<li>84 km/h → 2.36 m/s</li>
+</ul>
+<p>Between the points the values are joined by straight lines (linear interpolation).</p>
+<p><b>Weight:</b> at a different weight the polar shifts by the factor <b>k = √(weight / 2600 g)</b>.
+Speed and sink are both multiplied by k. At 3000 g, k = 1.07: for the same glide ratio the model
+flies 7 % faster and sinks 7 % more.</p>
+<p><b>Net</b> = vario average + own sink at the actual speed.</p>
+<p><i>Example:</i> vario −1.0 m/s at 50 km/h. At 50 km/h the model itself sinks 0.55 m/s.
+Net = −1.0 + 0.55 = <b>−0.45 m/s</b>: the air is sinking at just under half a metre per second.</p>
+<p>With IAS the net value is correct. With GPS speed the wind distorts it: with a tailwind the GPS speed is
+higher than the speed through the air. That is why IAS is recommended.</p>
+
+<p><b>Step 5 – Target speed by MacCready</b></p>
+<p>In straight flight the app looks for the speed v at which</p>
+<p><b>v / (MacCready + own sink(v) − net)</b></p>
+<p>is largest. That is the speed with the highest cross-country speed: it balances how fast you move
+forward against the height you lose doing so and have to regain in the next thermal.
+The search runs in steps of 0.25 m/s between 23 and 84 km/h (at 2600 g).</p>
+<p>At 2600 g this gives:</p>
+<ul>
+<li>MacCready 0, net 0 → <b>34 km/h</b> (Normal, best glide)</li>
+<li>MacCready 0, net −0.5 → <b>50 km/h</b> (Speed 1)</li>
+<li>MacCready 0, net −1.0 → <b>58 km/h</b> (Speed 1, just short of Speed 2)</li>
+<li>MacCready 0, net −2.0 → <b>65 km/h</b> (Speed 2)</li>
+<li>MacCready 1.0, net 0 → <b>58 km/h</b></li>
+<li>MacCready 2.0, net 0 → <b>65 km/h</b></li>
+</ul>
+<p>Rule of thumb: fly faster in sinking air and with a high MacCready setting. In calm air with MacCready 0, fly slowly for best glide.</p>
+<p><b>Special case, rising air:</b> if the air rises faster than MacCready plus minimum sink (0.27 m/s),
+it pays to fly slowly. The target speed is then 27 km/h (Thermal 1).</p>
+
+<p><b>Step 6 – Choosing the mode</b></p>
+<p>In <b>straight flight</b> the mode follows from the target speed (limits at 2600 g):</p>
+<ul>
+<li>below 25 km/h → <b>Thermal 2</b></li>
+<li>25 to 30.5 km/h → <b>Thermal 1</b></li>
+<li>30.5 to 41.5 km/h → <b>Normal</b></li>
+<li>41.5 to 58 km/h → <b>Speed 1</b></li>
+<li>from 58 km/h → <b>Speed 2</b></li>
+</ul>
+<p>These limits also shift with weight by the factor k.</p>
+<p><b>While circling</b> (and vario average above −0.2 m/s):</p>
+<ul>
+<li>Target speed = 27 km/h (times k), the speed for minimum sink.</li>
+<li>Average below <i>Thermal 2 below</i> (0.8 m/s) → <b>Thermal 2</b>, otherwise <b>Thermal 1</b>.</li>
+<li>If you sink by more than 0.2 m/s on average while circling, the app calculates as in straight flight.
+It then usually recommends leaving the thermal and flying faster.</li>
+</ul>
+
+<h2>8. Demo mode</h2>
+<p>In demo mode the app needs no sensors. It plays five situations of 20 s each and repeats them:</p>
+<ul>
+<li>calm air (−0.3 m/s, 34 km/h) → Normal</li>
+<li>sink (−1.9 m/s, 52 km/h) → Speed 1</li>
+<li>strong sink (−3.0 m/s, 62 km/h) → Speed 2</li>
+<li>good thermal (+1.6 m/s, circling) → Thermal 1</li>
+<li>weak thermal (+0.4 m/s, circling) → Thermal 2</li>
+</ul>
+<p>This lets you try the display, announcements and switch on the ground. <i>DEMO</i> then appears at the top right.</p>
+
+<h2>9. Limitations</h2>
+<ul>
+<li>The polar is read from the manufacturer's diagram, not measured in flight.</li>
+<li>The mode limits are derived from the polar and the manufacturer's data (see the handover note). You set the flaps on the transmitter yourself.</li>
+<li>The app has been tested in the emulator and on the ground, but not yet in flight.</li>
+<li>The recommendation does not replace your own judgement: you assess terrain, height and weather yourself.</li>
+</ul>
+</body>
+</html>

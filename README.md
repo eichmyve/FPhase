@@ -1,0 +1,49 @@
+# FPhase – Flugphasen / Flight Modes
+
+Lua-App für Jeti-Sender (DC/DS-16/24). Sie empfiehlt für den **Prestige 2PK PRO** mit **Eagle 2 PRO**
+laufend eine Flugphase (Thermik 2, Thermik 1, Normal, Speed 1, Speed 2) und zeigt Soll- und Ist-Fahrt.
+Die Ansage kommt per Schalter. Die App ist deutsch oder englisch, je nach Spracheinstellung des Senders.
+
+![Anzeige im Demo-Modus](FPhase_Anzeige.png)
+
+## So rechnet die App
+
+- Netto = TEK-Vario (8 s gemittelt) + Eigensinken aus der Polare bei der Ist-Fahrt (IAS, sonst GPS)
+- Soll-Fahrt nach MacCready aus der Polare, angepasst ans Fluggewicht
+- Phase aus der Soll-Fahrt. Beim Kreisen (GPS-Kurs) Thermik 1 oder 2 je nach Steigen
+
+Ausführlich steht das in der [Anleitung](FPhase_Anleitung.html), englisch im [Manual](FPhase_Manual_EN.html).
+
+## Installieren
+
+Den Inhalt von `jeti/Apps/` auf die SD-Karte des Senders nach `Apps/` kopieren:
+
+- `FPhase.lc`
+- `FPhase/de/*.wav` und `FPhase/en/*.wav`
+
+Dann am Sender unter Benutzerapplikationen **FPhase** hinzufügen und den Lua-Bildschirm **Flugphasen** als Telemetrie wählen.
+
+## Inhalt
+
+| Pfad | Inhalt |
+|---|---|
+| `quelle/FPhase.lua` | Quelltext |
+| `jeti/Apps/` | Fertig für den Sender: kompilierte App (`.lc`, mit LCDUMP im Emulator erzeugt) und Ansagen |
+| `FPhase_Anleitung.html`, `FPhase_Manual_EN.html` | Anleitung deutsch / englisch |
+| `FPhase_Demo_DE.mp4`, `FPhase_Demo_EN.mp4` | Demo-Videos aus dem Emulator, mit den Ansagen der App |
+| `prestige_2pk_pro_uebergabe.md` | Entwicklungsnotiz: Polare, Flugphasen, Sensoren, Speicher, Testverlauf |
+| `werkzeuge/` | Tests am PC (Lua 5.3 über `runlua.py`), Skripte für den Emulator und die Demo-Videos |
+
+## Tests
+
+```powershell
+cd werkzeuge
+python runlua.py layout_test.lua ..\quelle\FPhase.lua
+```
+
+Weitere Tests: `test.lua`, `demo_test.lua`, `ias_test.lua`, `eagle_test.lua`. `runlua.py` braucht das Python-Paket `lupa`.
+
+## Stand
+
+Version 1.8. Am PC und im JETI-Studio-Emulator getestet, am Sender (DC/DS-24) am Boden angesehen. Im Flug ist die App noch nicht getestet.
+Die Polare ist aus dem Herstellerdiagramm abgelesen.

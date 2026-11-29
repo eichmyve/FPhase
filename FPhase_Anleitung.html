@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flugphasen – Anleitung</title>
+</head>
+<body>
+<h1>Flugphasen (FPhase) – Anleitung</h1>
+<p><i>Jeti-Lua-App für den Prestige 2PK PRO mit Eagle 2 PRO. Version 1.8, Stand 29.11.2026.</i></p>
+
+<h2>1. Was die App macht</h2>
+<p>Die App empfiehlt dir laufend eine der fünf Flugphasen <b>Thermik 2, Thermik 1, Normal, Speed 1, Speed 2</b>.
+Sie zeigt dazu die <b>Soll-Fahrt</b> und deine <b>Ist-Fahrt</b> in km/h. Auf Knopfdruck sagt sie die
+empfohlene Phase an. Die Flugphase am Sender schaltest du weiterhin selbst. Die App gibt nur die Empfehlung.</p>
+
+<h2>2. Was du brauchst</h2>
+<ul>
+<li>Jeti-Sender DC/DS-16 oder DC/DS-24 mit Farbdisplay und Lua (getestet: Emulator FW 6.00 und dein DC/DS-24)</li>
+<li>Eagle 2 PRO im Modell, <b>TEK-Sonde am Pte-Anschluss</b> des Eagle</li>
+<li>Vom Eagle liefert die App diese Werte: Vario (TEK, m/s), Airspeed aus der TEK-Sonde (m/s),
+Groundspeed (m/s) und Track (°). Die Höhe braucht die App nicht.</li>
+</ul>
+
+<h2>3. Installieren</h2>
+<p><b>Sender mit dem PC verbinden</b></p>
+<ul>
+<li>Sender ausschalten, dann das USB-Kabel einstecken. Der Sender erscheint am PC als Laufwerk.</li>
+<li>Erscheint kein Laufwerk: Kabel prüfen. Manche Kabel laden nur und übertragen keine Daten.
+Bei eingeschaltetem Sender die USB-Verbindung im Menü <i>System</i> bestätigen, falls er danach fragt.</li>
+</ul>
+<p><b>Dateien kopieren</b> (aus dem Ordner <i>jeti</i> des Pakets)</p>
+<ul>
+<li><i>Apps/FPhase.lc</i> nach <i>Apps/</i> auf dem Sender</li>
+<li>Den Ordner <i>Apps/FPhase/</i> mit den Unterordnern <i>de</i> und <i>en</i> (je 5 Ansagen) nach <i>Apps/</i></li>
+<li>Liegt auf dem Sender noch eine alte <i>Apps/FPhase.lua</i>, diese löschen. Sonst ist unklar, welche Datei der Sender lädt.</li>
+<li>Danach das USB-Kabel trennen. Der Sender startet die Apps neu.</li>
+</ul>
+
+<h2>4. Einrichten</h2>
+<ul>
+<li>App hinzufügen: <i>Menü › Zusatzfunktionen › Benutzerapplikationen › +</i> und <b>FPhase</b> wählen.</li>
+<li>Vollbild-Anzeige einschalten: im Menü für die angezeigte Telemetrie mit <i>+</i> den Lua-Bildschirm <b>Flugphasen</b> wählen.</li>
+<li>Einstellungen öffnen: im App-Menü <b>Flugphasen</b> (auf Englisch <i>Flight Modes</i>). Dabei den Empfänger einschalten, damit die Sensoren in der Liste stehen.</li>
+</ul>
+<p><b>Die Einstellungen</b></p>
+<ul>
+<li><b>TEK-Vario (Pflicht)</b> – das Vario des Eagle. Ohne Vario rechnet die App nicht.</li>
+<li><b>Fahrt IAS (empfohlen)</b> – Airspeed aus der TEK-Sonde. Das ist die Fahrt gegenüber der Luft und unabhängig vom Wind.</li>
+<li><b>GPS-Geschw. (ohne IAS)</b> – Groundspeed. Die App nimmt sie nur, wenn kein IAS-Wert kommt.</li>
+<li><b>GPS-Kurs (Kreiserk.)</b> – Track. Daran erkennt die App, dass du kreist.</li>
+<li><b>Ansage-Schalter</b> – beim Umlegen sagt die App die empfohlene Phase an.</li>
+<li><b>Fluggewicht (g)</b> – das aktuelle Abfluggewicht. Danach verschiebt die App die Polare (siehe Abschnitt 7).</li>
+<li><b>MacCready (m/s)</b> – das Steigen, das du in der nächsten Thermik erwartest. 0 heißt: auf beste Gleitzahl fliegen.</li>
+<li><b>Thermik ab (m/s)</b>, Standard 0,5 – nur ohne GPS-Kurs wichtig: ab diesem Steigen nimmt die App an, dass du kreist.</li>
+<li><b>Thermik 2 unter (m/s)</b>, Standard 0,8 – beim Kreisen gilt ein Steigen darunter als schwache Thermik (Thermik 2), sonst gilt Thermik 1.</li>
+<li><b>Sollfahrt ansagen</b> – sagt nach der Phase auch die Soll-Fahrt in km/h an (nicht beim Kreisen).</li>
+<li><b>Demo-Modus</b> – simuliert einen Flug ohne Sensoren (siehe Abschnitt 8). Im Flug ausschalten!</li>
+</ul>
+<p>Die App schlägt die Eagle-Sensoren beim ersten Start selbst vor. Prüfe die Auswahl trotzdem einmal.</p>
+
+<h2>5. Die Anzeige</h2>
+<ul>
+<li><b>Oben links:</b> die Quelle der Fahrt, <i>IAS</i> oder <i>GPS</i>. Im Demo-Modus steht oben rechts <i>DEMO</i> und die Situation.</li>
+<li><b>Große Zahl links:</b> Soll-Fahrt in km/h.</li>
+<li><b>Große Zahl rechts:</b> Ist-Fahrt in km/h (über 4 s gemittelt).</li>
+<li><b>Mitte:</b> die empfohlene Phase.</li>
+<li><b>Leiste T2 | T1 | N | S1 | S2:</b> das gefüllte Feld ist die empfohlene Phase.</li>
+<li><b>Unten:</b> im Geradeausflug das <i>Netto</i>, also das Steigen oder Sinken der Luft. Beim Kreisen <i>Kreisen</i> und das <i>Mittel</i> deines Steigens.</li>
+<li><i>keine Daten</i> heißt: Vario oder Fahrt fehlt. Dann die Sensoren im App-Menü prüfen.</li>
+</ul>
+<p>Die App nimmt die Farben deines Senders, sie ist im hellen und im dunklen Farbschema lesbar.
+Ist der Sender auf Deutsch eingestellt, ist die App deutsch, sonst englisch.</p>
+
+<h2>6. Ansage</h2>
+<p>Legst du den Ansage-Schalter um, spielt die App die Phase ab, z. B. „Speed eins“. Sie sagt nur beim
+Umlegen an, nicht dauernd und nicht beim Einschalten. Mit <i>Sollfahrt ansagen = Ja</i> folgt die Soll-Fahrt, z. B. „58 km/h“.</p>
+
+<h2>7. Was die App rechnet</h2>
+<p>Die App rechnet etwa zehnmal pro Sekunde, in sechs Schritten.</p>
+
+<p><b>Schritt 1 – Messwerte lesen</b></p>
+<ul>
+<li><b>Vario:</b> das TEK-Vario des Eagle. Es ist schon mit der Fahrt kompensiert und im Eagle über 1,5 s gefiltert.
+Hochziehen oder Nachdrücken zeigt darum kaum falsches Steigen.</li>
+<li><b>Fahrt:</b> zuerst die IAS aus der TEK-Sonde. Fehlt sie, die GPS-Geschwindigkeit.</li>
+<li><b>Kurs:</b> der GPS-Track in Grad.</li>
+</ul>
+
+<p><b>Schritt 2 – Mitteln</b></p>
+<ul>
+<li>Das Vario wird über etwa <b>8 s</b> gleitend gemittelt (zusätzlich zum Filter im Eagle).</li>
+<li>Die Fahrt wird über etwa <b>4 s</b> gemittelt. Das ist die <b>Ist-Fahrt</b> auf dem Display.</li>
+</ul>
+
+<p><b>Schritt 3 – Kreisen erkennen</b></p>
+<ul>
+<li>Aus der Kursänderung pro Sekunde wird die Drehrate gerechnet und über etwa 3 s geglättet.</li>
+<li>Über <b>10 °/s</b> gilt: du kreist. Erst unter <b>5 °/s</b> gilt das Kreisen als beendet.
+Ein Vollkreis in 20 s sind 18 °/s.</li>
+<li>Beim Einkreisen beginnt das Vario-Mittel neu. So zählt das Sinken vom Anflug nicht zum Steigen in der Thermik.</li>
+<li>Ohne GPS-Kurs gilt als Kreisen: Vario-Mittel über <i>Thermik ab</i>.</li>
+</ul>
+
+<p><b>Schritt 4 – Eigensinken aus der Polare und Netto</b></p>
+<p>Die App kennt die Polare des Prestige 2PK PRO bei 2600 g (aus dem Herstellerdiagramm abgelesen).
+Für jede Fahrt kennt sie damit das Eigensinken des Modells. Einige Punkte:</p>
+<ul>
+<li>23 km/h → 0,37 m/s</li>
+<li>25–29 km/h → 0,27 m/s (geringstes Sinken)</li>
+<li>34 km/h → 0,29 m/s</li>
+<li>43 km/h → 0,41 m/s</li>
+<li>58 km/h → 0,76 m/s</li>
+<li>72 km/h → 1,45 m/s</li>
+<li>84 km/h → 2,36 m/s</li>
+</ul>
+<p>Zwischen den Punkten wird gerade verbunden (linear interpoliert).</p>
+<p><b>Gewicht:</b> Bei anderem Gewicht verschiebt sich die Polare um den Faktor <b>k = √(Gewicht / 2600 g)</b>.
+Fahrt und Sinken werden beide mit k multipliziert. Bei 3000 g ist k = 1,07: das Modell fliegt
+für dieselbe Gleitzahl 7 % schneller und sinkt 7 % mehr.</p>
+<p><b>Netto</b> = Vario-Mittel + Eigensinken bei der Ist-Fahrt.</p>
+<p><i>Beispiel:</i> Vario −1,0 m/s bei 50 km/h. Das Modell sinkt bei 50 km/h selbst 0,55 m/s.
+Netto = −1,0 + 0,55 = <b>−0,45 m/s</b>: Die Luft sinkt mit knapp einem halben Meter pro Sekunde.</p>
+<p>Mit IAS ist das Netto richtig. Mit GPS-Fahrt verfälscht der Wind das Ergebnis: Bei Rückenwind ist die
+GPS-Fahrt höher als die Fahrt gegen die Luft. Darum ist IAS empfohlen.</p>
+
+<p><b>Schritt 5 – Soll-Fahrt nach MacCready</b></p>
+<p>Geradeaus sucht die App die Fahrt v, bei der</p>
+<p><b>v / (MacCready + Eigensinken(v) − Netto)</b></p>
+<p>am größten ist. Das ist die Fahrt mit der höchsten Reisegeschwindigkeit: Sie wiegt ab, wie schnell
+du vorankommst, gegen die Höhe, die du dabei verlierst und in der nächsten Thermik zurückholen musst.
+Gesucht wird in Schritten von 0,25 m/s zwischen 23 und 84 km/h (bei 2600 g).</p>
+<p>So sieht das bei 2600 g aus:</p>
+<ul>
+<li>MacCready 0, Netto 0 → <b>34 km/h</b> (Normal, beste Gleitzahl)</li>
+<li>MacCready 0, Netto −0,5 → <b>50 km/h</b> (Speed 1)</li>
+<li>MacCready 0, Netto −1,0 → <b>58 km/h</b> (Speed 1, knapp an Speed 2)</li>
+<li>MacCready 0, Netto −2,0 → <b>65 km/h</b> (Speed 2)</li>
+<li>MacCready 1,0, Netto 0 → <b>58 km/h</b></li>
+<li>MacCready 2,0, Netto 0 → <b>65 km/h</b></li>
+</ul>
+<p>Merke: In sinkender Luft und bei hohem MacCready schneller fliegen. In ruhiger Luft mit MacCready 0 langsam auf beste Gleitzahl.</p>
+<p><b>Sonderfall steigende Luft:</b> Steigt die Luft stärker als MacCready plus geringstes Sinken (0,27 m/s),
+lohnt es sich langsam zu fliegen. Dann ist die Soll-Fahrt 27 km/h (Thermik 1).</p>
+
+<p><b>Schritt 6 – Flugphase wählen</b></p>
+<p><b>Geradeaus</b> ergibt sich die Phase aus der Soll-Fahrt (Grenzen bei 2600 g):</p>
+<ul>
+<li>unter 25 km/h → <b>Thermik 2</b></li>
+<li>25 bis 30,5 km/h → <b>Thermik 1</b></li>
+<li>30,5 bis 41,5 km/h → <b>Normal</b></li>
+<li>41,5 bis 58 km/h → <b>Speed 1</b></li>
+<li>ab 58 km/h → <b>Speed 2</b></li>
+</ul>
+<p>Die Grenzen verschieben sich mit dem Gewicht ebenfalls um den Faktor k.</p>
+<p><b>Beim Kreisen</b> (und Vario-Mittel über −0,2 m/s):</p>
+<ul>
+<li>Soll-Fahrt = 27 km/h (mal k), das ist die Fahrt für geringstes Sinken.</li>
+<li>Mittel unter <i>Thermik 2 unter</i> (0,8 m/s) → <b>Thermik 2</b>, sonst <b>Thermik 1</b>.</li>
+<li>Sinkst du beim Kreisen im Mittel stärker als 0,2 m/s, rechnet die App wie im Geradeausflug. Dann
+empfiehlt sie meist, die Thermik zu verlassen und schneller zu fliegen.</li>
+</ul>
+
+<h2>8. Demo-Modus</h2>
+<p>Im Demo-Modus braucht die App keine Sensoren. Sie spielt fünf Situationen zu je 20 s ab und wiederholt sie:</p>
+<ul>
+<li>ruhig (−0,3 m/s, 34 km/h) → Normal</li>
+<li>Saufen (−1,9 m/s, 52 km/h) → Speed 1</li>
+<li>starkes Saufen (−3,0 m/s, 62 km/h) → Speed 2</li>
+<li>gute Thermik (+1,6 m/s, Kreisen) → Thermik 1</li>
+<li>schwache Thermik (+0,4 m/s, Kreisen) → Thermik 2</li>
+</ul>
+<p>So kannst du am Boden Anzeige, Ansage und Schalter ausprobieren. Oben rechts steht dann <i>DEMO</i>.</p>
+
+<h2>9. Grenzen</h2>
+<ul>
+<li>Die Polare ist aus dem Herstellerdiagramm abgelesen und nicht im Flug vermessen.</li>
+<li>Die Phasengrenzen sind aus der Polare und den Herstellerangaben abgeleitet (siehe Übergabenotiz). Die Klappen stellst du im Sender selbst ein.</li>
+<li>Die App ist im Emulator und am Boden getestet, aber noch nicht im Flug.</li>
+<li>Die Empfehlung ersetzt nicht den eigenen Blick: Gelände, Höhe und Wetter beurteilst du selbst.</li>
+</ul>
+</body>
+</html>
