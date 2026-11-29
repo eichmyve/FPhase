@@ -93,6 +93,7 @@ Klappenwerte von der 2PK-Seite; laut Hersteller ist das Setup des PRO sehr ähnl
 - `FPhase_Erklaervideo.mp4` – Erklärvideo 93 s mit Ton (zeigt noch das Layout von v1.0; **veraltet**, ersetzt durch die Demo-Videos)
 - `FPhase_Anleitung.html` – Anleitung (Deutsch, v1.8): Installieren inkl. USB-Verbindung, Einrichten, Anzeige, Ansage, ausführlich was gerechnet wird (Mittelung, Kreiserkennung, Polare/Gewicht, Netto, MacCready mit Beispielen, Phasengrenzen), Demo, Grenzen. Nur Jeti-taugliches HTML (h1/h2/p/ul/b/i, keine Tabellen/CSS)
 - `FPhase_Manual_EN.html` – dieselbe Anleitung auf Englisch (Menünamen wie im englischen Emulator)
+- `FPhase_Anleitung.pdf`, `FPhase_Manual_EN.pdf` – die Anleitungen als PDF (A4, je 4 Seiten), aus dem HTML mit Edge headless gedruckt, mit eigener Druck-Gestaltung
 - `FPhase_Demo_EN.mp4` – Demo-Video v1.8 auf Englisch, 108 s, 1280×720: Titelbild, dann echtes Emulator-Display im Demo-Modus über einen ganzen Durchlauf, mit grossen Soll-/Ist-Zahlen; Ton = die englischen Ansagen der App, jeweils ca. 1 s nach dem Wechsel der Anzeige (Schalter automatisch umgelegt); ohne Untertitel, ohne Installation/Einrichtung
 - `FPhase_Demo_DE.mp4` – dasselbe Demo-Video auf Deutsch (v1.8, 108 s): Titel „Flugphasen“, deutsches Display mit grossen Soll-/Ist-Zahlen, deutsche Ansagen der App (Hedda)
 - `werkzeuge/` – Test- und Video-Skripte (Lua-Mock des Jeti-API, Simulation, Rendering)

@@ -25,8 +25,8 @@ Ausführlich steht das in der Anleitung (siehe unten).
 
 Installieren, Einrichten, Anzeige, Ansage und ausführlich, was die App rechnet:
 
-- **Deutsch:** [Anleitung lesen](https://eichmyve.github.io/FPhase/FPhase_Anleitung.html)
-- **English:** [Read the manual](https://eichmyve.github.io/FPhase/FPhase_Manual_EN.html)
+- **Deutsch:** [Anleitung lesen](https://eichmyve.github.io/FPhase/FPhase_Anleitung.html) · [PDF](https://eichmyve.github.io/FPhase/FPhase_Anleitung.pdf)
+- **English:** [Read the manual](https://eichmyve.github.io/FPhase/FPhase_Manual_EN.html) · [PDF](https://eichmyve.github.io/FPhase/FPhase_Manual_EN.pdf)
 
 ## Installieren
 
@@ -43,7 +43,7 @@ Dann am Sender unter Benutzerapplikationen **FPhase** hinzufügen und den Lua-Bi
 |---|---|
 | `quelle/FPhase.lua` | Quelltext |
 | `jeti/Apps/` | Fertig für den Sender: kompilierte App (`.lc`, mit LCDUMP im Emulator erzeugt) und Ansagen |
-| `FPhase_Anleitung.html`, `FPhase_Manual_EN.html` | Anleitung deutsch / englisch |
+| `FPhase_Anleitung.html/.pdf`, `FPhase_Manual_EN.html/.pdf` | Anleitung deutsch / englisch, als Webseite und PDF |
 | `FPhase_Demo_DE.mp4`, `FPhase_Demo_EN.mp4` | Demo-Videos aus dem Emulator, mit den Ansagen der App |
 | `prestige_2pk_pro_uebergabe.md` | Entwicklungsnotiz: Polare, Flugphasen, Sensoren, Speicher, Testverlauf |
 | `werkzeuge/` | Tests am PC (Lua 5.3 über `runlua.py`), Skripte für den Emulator und die Demo-Videos |
