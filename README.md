@@ -6,6 +6,13 @@ Die Ansage kommt per Schalter. Die App ist deutsch oder englisch, je nach Sprach
 
 ![Anzeige im Demo-Modus](FPhase_Anzeige.png)
 
+## Demo-Videos
+
+Aufgenommen im JETI-Studio-Emulator im Demo-Modus, mit den Ansagen der App (je ca. 1:48 min):
+
+- **Deutsch:** [FPhase_Demo_DE.mp4 abspielen](https://github.com/eichmyve/FPhase/raw/main/FPhase_Demo_DE.mp4)
+- **English:** [FPhase_Demo_EN.mp4 play](https://github.com/eichmyve/FPhase/raw/main/FPhase_Demo_EN.mp4)
+
 ## So rechnet die App
 
 - Netto = TEK-Vario (8 s gemittelt) + Eigensinken aus der Polare bei der Ist-Fahrt (IAS, sonst GPS)

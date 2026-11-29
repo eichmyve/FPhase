@@ -93,8 +93,8 @@ Klappenwerte von der 2PK-Seite; laut Hersteller ist das Setup des PRO sehr ähnl
 - `FPhase_Erklaervideo.mp4` – Erklärvideo 93 s mit Ton (zeigt noch das Layout von v1.0; **veraltet**, ersetzt durch die Demo-Videos)
 - `FPhase_Anleitung.html` – Anleitung (Deutsch, v1.8): Installieren inkl. USB-Verbindung, Einrichten, Anzeige, Ansage, ausführlich was gerechnet wird (Mittelung, Kreiserkennung, Polare/Gewicht, Netto, MacCready mit Beispielen, Phasengrenzen), Demo, Grenzen. Nur Jeti-taugliches HTML (h1/h2/p/ul/b/i, keine Tabellen/CSS)
 - `FPhase_Manual_EN.html` – dieselbe Anleitung auf Englisch (Menünamen wie im englischen Emulator)
-- `FPhase_Demo_EN.mp4` – Demo-Video v1.5 auf Englisch, 108 s, 1280×720: Titelbild, dann echtes Emulator-Display im Demo-Modus über einen ganzen Durchlauf, mit Abweichungsbalken; Ton = die englischen Ansagen der App, jeweils ca. 1 s nach dem Wechsel der Anzeige (Schalter automatisch umgelegt); ohne Untertitel, ohne Installation/Einrichtung
-- `FPhase_Demo_DE.mp4` – dasselbe Demo-Video auf Deutsch (v1.5, 108 s): Titel „Flugphasen“, deutsches Display mit Abweichungsbalken, deutsche Ansagen der App (Hedda)
+- `FPhase_Demo_EN.mp4` – Demo-Video v1.8 auf Englisch, 108 s, 1280×720: Titelbild, dann echtes Emulator-Display im Demo-Modus über einen ganzen Durchlauf, mit grossen Soll-/Ist-Zahlen; Ton = die englischen Ansagen der App, jeweils ca. 1 s nach dem Wechsel der Anzeige (Schalter automatisch umgelegt); ohne Untertitel, ohne Installation/Einrichtung
+- `FPhase_Demo_DE.mp4` – dasselbe Demo-Video auf Deutsch (v1.8, 108 s): Titel „Flugphasen“, deutsches Display mit grossen Soll-/Ist-Zahlen, deutsche Ansagen der App (Hedda)
 - `werkzeuge/` – Test- und Video-Skripte (Lua-Mock des Jeti-API, Simulation, Rendering)
   - `runlua.py` – führt die Lua-Tests unter Windows aus (Lua 5.3 über `pip install lupa`): `python runlua.py demo_test.lua ..\quelle\FPhase.lua de` (oder `en`)
   - `demo_test.lua` – Test des Demo-Modus ohne Sensoren
@@ -217,6 +217,7 @@ Messung im Emulator (dc-sim FW 6.00), `collectgarbage("count")`, Grundlast 41,6 
 3. Sollfahrt in steigender Luft war zu hoch → Sonderfall min. Sinken
 4. Dunkles Farbschema am Sender: Anzeige unsichtbar → v1.6 nutzt die Farben des Senders
 5. v1.6 am Sender (29.11.2026) im dunklen Schema lesbar (Foto vom Nutzer); auf Wunsch v1.7: Soll oben / Phase / Ist unten, Balken entfernt. layout_test.lua und alle PC-Tests fehlerfrei, im Emulator hell und nachgestellt dunkel angesehen, .lc lädt und meldet 1.7
+7. Demo-Videos mit v1.8 neu aufgenommen (29.11.2026): Ansagen je ca. 1 s nach dem Wechsel der Anzeige (DE 16,2/26,4/52,1/66,6/93,9 s), Konsole bestätigt die WAVs. demo_video.ps1 setzt jetzt Demo = 1 und Sa als Ansage-Schalter (system.createSwitch) in der Testkopie selbst; record_demo.ps1 misst die Phasenleiste bei y = 126 (Leiste ab v1.8 tiefer)
 6. v1.8 (29.11.2026): grosse Soll-/Ist-Zahlen links und rechts der Phase (Mockup vom Nutzer gewählt); layout_test.lua und alle PC-Tests fehlerfrei, im Emulator de/en, hell und nachgestellt dunkel angesehen, .lc lädt und meldet 1.8
 
 ## Offen / nächste Schritte

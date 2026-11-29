@@ -25,7 +25,7 @@ $h = $p.MainWindowHandle
 $r = New-Object RecW+RECT; [RecW]::GetWindowRect($h, [ref]$r) | Out-Null
 $winW = $r.R - $r.L; $winH = $r.B - $r.T   # nicht $H: PowerShell kennt keine Gross/klein bei Variablen
 $crop = New-Object System.Drawing.Rectangle 194, 192, 320, 180     # Display ohne Statuszeile
-$boxX = @(14, 77, 140, 203, 266); $boxY = 100                       # Messpunkte der 5 Felder im Ausschnitt
+$boxX = @(14, 77, 140, 203, 266); $boxY = 126                       # Messpunkte der 5 Felder im Ausschnitt (Leiste ab v1.8 bei y=94)
 New-Item -ItemType Directory -Force "$Out\frames" | Out-Null
 $log = New-Object System.Collections.Generic.List[string]
 
