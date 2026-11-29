@@ -47,3 +47,7 @@ Weitere Tests: `test.lua`, `demo_test.lua`, `ias_test.lua`, `eagle_test.lua`. `r
 
 Version 1.8. Am PC und im JETI-Studio-Emulator getestet, am Sender (DC/DS-24) am Boden angesehen. Im Flug ist die App noch nicht getestet.
 Die Polare ist aus dem Herstellerdiagramm abgelesen.
+
+## Lizenz
+
+MIT, siehe [LICENSE](LICENSE).
