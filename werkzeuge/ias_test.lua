@@ -1,4 +1,5 @@
 FPHASE_TESTMODE = true
+local LANG = LOCALE_ARG or "de"   -- drittes Argument von runlua.py: de oder en
 -- Test IAS (ab v1.3): Sensorvorschlag, Wind mit/ohne IAS, bewusst "---", IAS ungueltig
 local store, t, vals, valid = {}, 0, {}, {}
 local SENSORS = SENSORS_ARG or {
@@ -10,7 +11,7 @@ local SENSORS = SENSORS_ARG or {
   {id = 1, param = 5, label = "IAS", unit = "km/h"},
   {id = 4301021878, param = 0, label = "Rx"}, {id = 2, param = 1, label = "U Rx", unit = "V"}}
 system = {
-  getLocale = function() return "de" end,
+  getLocale = function() return LANG end,
   pLoad = function(k, d) if store[k] ~= nil then return store[k] end return d end,
   pSave = function(k, v) store[k] = v end,
   getSensors = function() return SENSORS end,
@@ -37,7 +38,8 @@ local PH = {"Thermik 2", "Thermik 1", "Normal", "Speed 1", "Speed 2"}
 local fails = 0
 local function check(name, ok) print((ok and "  OK     " or "  FEHLER ") .. name); if not ok then fails = fails + 1 end end
 
-print("Version " .. app.version)
+print("Version " .. app.version .. "  Sprache " .. LANG)
+check("App in der gewaehlten Sprache", app.name == ({de = "Flugphasen", en = "Flight Modes"})[LANG])
 FORMF()
 print("Formular (Sensoren):"); for i = 1, 8 do print("  " .. rows[i]) end
 check("Vorschlag Vario = param 1", T.sel("vario").param == 1)

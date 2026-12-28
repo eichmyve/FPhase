@@ -1,9 +1,10 @@
 FPHASE_TESTMODE = true
+local LANG = LOCALE_ARG or "de"   -- drittes Argument von runlua.py: de oder en
 -- Test mit den Sensorwerten, die der Eagle 2 PRO laut Nutzer liefert (28.11.2026):
 -- Vario (TEK, m/s), Abs. Hoehe (m), Groundspeed (m/s), Track (Grad), Airspeed aus der TEK-Duese (m/s)
 local store, t, vals = {}, 0, {}
 system = {
-  getLocale = function() return "de" end,
+  getLocale = function() return LANG end,
   pLoad = function(k, d) if store[k] ~= nil then return store[k] end return d end,
   pSave = function(k, v) store[k] = v end,
   getSensors = function() return {
@@ -32,7 +33,8 @@ local PH = {"Thermik 2", "Thermik 1", "Normal", "Speed 1", "Speed 2"}
 local fails = 0
 local function check(n, ok) print((ok and "  OK     " or "  FEHLER ") .. n); if not ok then fails = fails + 1 end end
 
-print("Version " .. app.version)
+print("Version " .. app.version .. "  Sprache " .. LANG)
+check("App in der gewaehlten Sprache", app.name == ({de = "Flugphasen", en = "Flight Modes"})[LANG])
 FORMF(); print("Vorschlag im Menue:"); for i = 1, 8 do print("  " .. rows[i]) end
 check("TEK-Vario = Vario", T.sel("vario").param == 1)
 check("Fahrt IAS = Airspeed", T.sel("ias").param == 5)
