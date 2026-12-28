@@ -1,3 +1,6 @@
 werkzeuge/cap/
 __pycache__/
 *.pyc
+
+# Interne Hinweise fuer Claude, nur lokal
+/CLAUDE.md
